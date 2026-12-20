@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#0b2429"/>
+      <stop offset="55%" stop-color="#114046"/>
+      <stop offset="100%" stop-color="#07161a"/>
+    </linearGradient>
+    <radialGradient id="mist" cx="50%" cy="62%" r="55%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.38"/>
+      <stop offset="60%" stop-color="#0d9488" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="370" r="300" fill="url(#mist)"/>
+  <!-- Concentric rain ripples -->
+  <g fill="none" stroke="#6ee7b7" opacity="0.28">
+    <ellipse cx="300" cy="450" rx="220" ry="38" stroke-width="1.5"/>
+    <ellipse cx="300" cy="450" rx="155" ry="26" stroke-width="1.8" opacity="0.8"/>
+    <ellipse cx="300" cy="450" rx="95" ry="16" stroke-width="2" opacity="0.9"/>
+    <ellipse cx="300" cy="450" rx="40" ry="7" stroke-width="2"/>
+  </g>
+  <!-- Distant hills -->
+  <path d="M0 390 C120 310 210 340 315 280 C420 220 500 290 600 250 V600 H0 Z" fill="#0c2d31" opacity="0.72"/>
+  <path d="M0 420 C140 365 260 390 385 335 C470 295 540 340 600 320 V600 H0 Z" fill="#071c20" opacity="0.88"/>
+  <!-- Falling rain streaks -->
+  <g stroke="#a7f3d0" stroke-linecap="round" opacity="0.32" stroke-width="1.5">
+    <line x1="90" y1="30" x2="72" y2="110"/>
+    <line x1="160" y1="80" x2="142" y2="165"/>
+    <line x1="230" y1="20" x2="212" y2="95"/>
+    <line x1="310" y1="60" x2="292" y2="155"/>
+    <line x1="385" y1="10" x2="365" y2="100"/>
+    <line x1="460" y1="75" x2="440" y2="170"/>
+    <line x1="530" y1="25" x2="510" y2="120"/>
+    <line x1="120" y1="200" x2="102" y2="290"/>
+    <line x1="275" y1="185" x2="255" y2="275"/>
+    <line x1="425" y1="205" x2="405" y2="295"/>
+    <line x1="510" y1="220" x2="492" y2="300"/>
+  </g>
+  <!-- Glowing orb reflection -->
+  <circle cx="300" cy="210" r="54" fill="#6ee7b7" opacity="0.18"/>
+  <circle cx="300" cy="210" r="24" fill="#a7f3d0" opacity="0.72"/>
+</svg>

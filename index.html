@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseDeck — Music Player</title>
+  <meta name="description" content="Responsive JavaScript music player with playlist, autoplay, real-time audio visualizer, progress scrubbing, volume control, and local file playback.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2315181d'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23f59e0b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f59e0b'/%3E%3C/svg%3E">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("pulsedeck-theme");
+        const preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : preferred;
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#player-heading">Skip to music player</a>
+
+  <!-- Ambient backdrop tinted by active track accent -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 3v2"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">PulseDeck</span>
+          <span class="brand-sub">Studio Audio Player</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button
+          type="button"
+          id="shortcutsBtn"
+          class="icon-btn ghost-btn"
+          aria-label="Keyboard shortcuts"
+          title="Keyboard shortcuts"
+          aria-haspopup="dialog"
+          aria-controls="shortcutsDialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="themeToggle"
+          class="icon-btn ghost-btn"
+          aria-label="Toggle color theme"
+          title="Toggle dark / light mode">
+          <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Studio Layout -->
+    <main class="studio-grid">
+      <!-- Left Column: Active Player -->
+      <section class="player-card" aria-labelledby="player-heading">
+        <h1 id="player-heading" class="visually-hidden" tabindex="-1">PulseDeck Music Player</h1>
+
+        <div class="player-meta-bar">
+          <span class="badge-pill" id="trackGenre">Lo-Fi Chill</span>
+          <span class="track-index" id="trackCounter">01 / 06</span>
+        </div>
+
+        <!-- Artwork + Spinning Vinyl -->
+        <div class="artwork-stage" id="artworkStage">
+          <div class="vinyl-disc" aria-hidden="true">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-label">
+              <img id="vinylLabelImg" src="assets/cover-midnight-velvet.svg" alt="">
+              <span class="vinyl-hole"></span>
+            </div>
+          </div>
+          <div class="cover-frame">
+            <img id="coverImage" src="assets/cover-midnight-velvet.svg" alt="Album artwork for Midnight Velvet">
+            <span class="playback-chip" id="playbackBadge" aria-hidden="true">
+              <span class="pulse-dot"></span>
+              <span id="playbackBadgeText">Ready</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Track Info + Like -->
+        <div class="track-info-row">
+          <div class="track-copy">
+            <h2 class="track-title" id="trackTitle">Midnight Velvet</h2>
+            <p class="track-artist" id="trackArtist">Nayan Rao</p>
+          </div>
+          <button
+            type="button"
+            id="favoriteBtn"
+            class="icon-btn like-btn"
+            aria-label="Add to favorites"
+            aria-pressed="false"
+            title="Favorite track">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Live Frequency Visualizer -->
+        <div class="visualizer-wrap" aria-hidden="true">
+          <canvas id="visualizer" width="520" height="58"></canvas>
+        </div>
+
+        <!-- Progress Bar & Timestamps -->
+        <div class="progress-section">
+          <label for="seekBar" class="visually-hidden">Track progress</label>
+          <input
+            type="range"
+            id="seekBar"
+            class="range-slider seek-slider"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-valuetext="0:00 of 0:00">
+          <div class="time-row">
+            <span id="currentTime" class="time-label">0:00</span>
+            <span id="totalDuration" class="time-label">0:40</span>
+          </div>
+        </div>
+
+        <!-- Transport Controls Toolbar -->
+        <div class="controls-toolbar" role="toolbar" focusgroup="toolbar wrap" aria-label="Playback controls" aria-controls="audioPlayer">
+          <div role="group" aria-label="Mode controls" class="control-group">
+            <button
+              type="button"
+              id="shuffleBtn"
+              class="icon-btn control-btn"
+              aria-label="Shuffle playlist"
+              aria-pressed="false"
+              title="Shuffle (S)">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"></path>
+                <path d="m18 2 4 4-4 4"></path>
+                <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"></path>
+                <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"></path>
+                <path d="m18 14 4 4-4 4"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div role="group" aria-label="Main transport" class="control-group main-transport">
+            <button
+              type="button"
+              id="prevBtn"
+              class="icon-btn control-btn nav-btn"
+              aria-label="Previous track"
+              title="Previous (P or Shift+Left)">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 5h2.5v14H6V5zm3.5 7 9.5 7V5l-9.5 7z"></path>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="playPauseBtn"
+              class="play-btn"
+              aria-label="Play"
+              title="Play / Pause (Space)">
+              <svg class="icon-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v14l11-7-11-7z"></path>
+              </svg>
+              <svg class="icon-pause" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7 5h4v14H7V5zm6 0h4v14h-4V5z"></path>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="nextBtn"
+              class="icon-btn control-btn nav-btn"
+              aria-label="Next track"
+              title="Next (N or Shift+Right)">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M15.5 5H18v14h-2.5V5zM5 19l9.5-7L5 5v14z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div role="group" aria-label="Repeat controls" class="control-group">
+            <button
+              type="button"
+              id="repeatBtn"
+              class="icon-btn control-btn repeat-btn"
+              aria-label="Repeat mode: off"
+              aria-pressed="false"
+              data-mode="off"
+              title="Repeat (R)">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m17 2 4 4-4 4"></path>
+                <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
+                <path d="m7 22-4-4 4-4"></path>
+                <path d="M21 13v1a4 4 0 0 1-4 4H3"></path>
+              </svg>
+              <span class="repeat-one-badge" aria-hidden="true">1</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Bar: Volume, Speed & Autoplay -->
+        <div class="utility-row">
+          <div class="volume-control">
+            <button
+              type="button"
+              id="muteBtn"
+              class="icon-btn volume-btn"
+              aria-label="Mute audio"
+              aria-pressed="false"
+              title="Mute / Unmute (M)">
+              <svg class="icon-vol-high" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <svg class="icon-vol-low" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <svg class="icon-vol-muted" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+            </button>
+            <label for="volumeBar" class="visually-hidden">Volume</label>
+            <input
+              type="range"
+              id="volumeBar"
+              class="range-slider volume-slider"
+              min="0"
+              max="100"
+              value="80"
+              step="1">
+            <span id="volumeValue" class="volume-value">80%</span>
+          </div>
+
+          <div class="right-utils">
+            <button
+              type="button"
+              id="speedBtn"
+              class="speed-pill"
+              aria-label="Playback speed: 1x"
+              title="Change playback speed">1×
+            </button>
+
+            <label class="switch-label" for="autoplayToggle">
+              <span>Autoplay</span>
+              <input id="autoplayToggle" type="checkbox" switch checked>
+              <span class="switch-fallback" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Playlist Queue -->
+      <aside class="playlist-card" aria-labelledby="playlist-heading">
+        <div class="playlist-header">
+          <div>
+            <h2 id="playlist-heading" class="playlist-title">Up Next</h2>
+            <p class="playlist-subtitle" id="playlistSummary">6 tracks · 3:56 total</p>
+          </div>
+
+          <div class="playlist-actions">
+            <input type="file" id="fileInput" accept="audio/*" multiple class="visually-hidden">
+            <button type="button" id="addSongsBtn" class="add-songs-btn">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+              <span>Add Audio</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="playlist-controls">
+          <div class="search-box">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <label for="searchInput" class="visually-hidden">Search playlist</label>
+            <input type="search" id="searchInput" placeholder="Search title, artist, or genre…">
+          </div>
+
+          <div class="filter-tabs" role="group" aria-label="Filter playlist">
+            <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-tab" data-filter="favorites" aria-pressed="false">Favorites</button>
+          </div>
+        </div>
+
+        <!-- Dropzone overlay shown during file drag -->
+        <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <p>Drop audio files to add to playlist</p>
+          <span>MP3, WAV, OGG, M4A supported</span>
+        </div>
+
+        <ul class="playlist-list" id="playlistList" aria-label="Song queue">
+          <!-- Populated dynamically by script.js -->
+        </ul>
+
+        <p class="empty-state" id="emptyState" hidden>No matching tracks found.</p>
+
+        <div class="playlist-footer">
+          <span class="tip-text">Drag &amp; drop local audio files here, or click <strong>Add Audio</strong></span>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="app-footer">
+      <p>Built with semantic HTML5, CSS3 &amp; Vanilla JavaScript · Offline Web-Synthesized Audio Tracks</p>
+    </footer>
+  </div>
+
+  <!-- Real HTML5 Audio Element -->
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <!-- Polite Screen Reader Live Region -->
+  <p id="liveRegion" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+  <!-- Keyboard Shortcuts Dialog -->
+  <dialog id="shortcutsDialog" class="shortcuts-dialog" aria-labelledby="shortcutsTitle">
+    <div class="dialog-header">
+      <h2 id="shortcutsTitle">Keyboard Shortcuts</h2>
+      <button type="button" id="closeShortcutsBtn" class="icon-btn ghost-btn" aria-label="Close shortcuts dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <dl class="shortcut-list">
+      <div><dt>Play / Pause</dt><dd><kbd>Space</kbd></dd></div>
+      <div><dt>Next / Previous Track</dt><dd><kbd>N</kbd> / <kbd>P</kbd></dd></div>
+      <div><dt>Seek Forward / Back 5s</dt><dd><kbd>→</kbd> / <kbd>←</kbd></dd></div>
+      <div><dt>Volume Up / Down</dt><dd><kbd>↑</kbd> / <kbd>↓</kbd></dd></div>
+      <div><dt>Mute / Unmute</dt><dd><kbd>M</kbd></dd></div>
+      <div><dt>Shuffle Toggle</dt><dd><kbd>S</kbd></dd></div>
+      <div><dt>Cycle Repeat Mode</dt><dd><kbd>R</kbd></dd></div>
+      <div><dt>Toggle Favorite</dt><dd><kbd>F</kbd></dd></div>
+    </dl>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

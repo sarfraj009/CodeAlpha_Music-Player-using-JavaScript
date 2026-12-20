@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141326"/>
+      <stop offset="55%" stop-color="#252147"/>
+      <stop offset="100%" stop-color="#0d0e1a"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#7c3aed" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="276" r="280" fill="url(#aura)"/>
+  <!-- Orbit rings -->
+  <g fill="none" stroke="#ddd6fe" opacity="0.24">
+    <ellipse cx="300" cy="275" rx="215" ry="78" transform="rotate(-18 300 275)" stroke-width="1.4"/>
+    <ellipse cx="300" cy="275" rx="185" ry="118" transform="rotate(24 300 275)" stroke-width="1.2"/>
+    <circle cx="300" cy="275" r="115" stroke-width="1.5" opacity="0.35"/>
+  </g>
+  <!-- Minimalist ivory & dark piano keys motif at bottom -->
+  <g transform="translate(120 430)">
+    <rect x="0" y="0" width="360" height="118" rx="10" fill="#ede9fe" opacity="0.14"/>
+    <g fill="#f5f3ff" opacity="0.88">
+      <rect x="10" y="10" width="44" height="98" rx="4"/>
+      <rect x="59" y="10" width="44" height="98" rx="4"/>
+      <rect x="108" y="10" width="44" height="98" rx="4"/>
+      <rect x="157" y="10" width="44" height="98" rx="4"/>
+      <rect x="206" y="10" width="44" height="98" rx="4"/>
+      <rect x="255" y="10" width="44" height="98" rx="4"/>
+      <rect x="304" y="10" width="44" height="98" rx="4"/>
+    </g>
+    <g fill="#191630">
+      <rect x="42" y="10" width="26" height="58" rx="3"/>
+      <rect x="91" y="10" width="26" height="58" rx="3"/>
+      <rect x="189" y="10" width="26" height="58" rx="3"/>
+      <rect x="238" y="10" width="26" height="58" rx="3"/>
+      <rect x="287" y="10" width="26" height="58" rx="3"/>
+    </g>
+  </g>
+  <!-- Glowing star center -->
+  <path d="M300 205 L312 263 L370 275 L312 287 L300 345 L288 287 L230 275 L288 263 Z" fill="#ede9fe" opacity="0.92"/>
+  <g fill="#ede9fe" opacity="0.78">
+    <circle cx="135" cy="120" r="2.2"/>
+    <circle cx="195" cy="95" r="1.5"/>
+    <circle cx="465" cy="115" r="2.4"/>
+    <circle cx="495" cy="210" r="1.6"/>
+    <circle cx="115" cy="260" r="1.8"/>
+    <circle cx="415" cy="360" r="2"/>
+  </g>
+</svg>

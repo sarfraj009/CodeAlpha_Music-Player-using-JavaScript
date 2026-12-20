@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#2b1712"/>
+      <stop offset="38%" stop-color="#7c2d12"/>
+      <stop offset="72%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#fdba74"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="62%" r="42%">
+      <stop offset="0%" stop-color="#ffedd5" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#fb923c" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#sky)"/>
+  <circle cx="300" cy="370" r="240" fill="url(#glow)"/>
+  <circle cx="300" cy="355" r="92" fill="#ffedd5" opacity="0.92"/>
+  <!-- Sculpted desert/cloud dunes -->
+  <path d="M0 400 Q140 345 270 392 T600 370 V600 H0 Z" fill="#9a3412" opacity="0.72"/>
+  <path d="M0 448 Q190 402 360 448 T600 426 V600 H0 Z" fill="#431407" opacity="0.88"/>
+  <path d="M0 515 Q200 478 410 525 T600 498 V600 H0 Z" fill="#1c0a05"/>
+  <!-- Floating warm arcs -->
+  <circle cx="300" cy="355" r="145" fill="none" stroke="#ffedd5" stroke-width="1.2" opacity="0.28"/>
+  <circle cx="300" cy="355" r="205" fill="none" stroke="#fed7aa" stroke-width="1" opacity="0.18"/>
+  <!-- Subtle birds -->
+  <path d="M180 215 Q192 203 202 215 Q212 203 224 215" fill="none" stroke="#2b1712" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+  <path d="M235 188 Q243 180 250 188 Q257 180 265 188" fill="none" stroke="#2b1712" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+</svg>
