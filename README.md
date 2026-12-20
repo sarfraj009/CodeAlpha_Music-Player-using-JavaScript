@@ -1,3 +1,9 @@
+https://sarfraj009.github.io/CodeAlpha_Music-Player-using-JavaScript/
+
+
+
+
+
 # PulseDeck — Music Player (CodeAlpha · Task 4)
 
 A modern, responsive **JavaScript Music Player** built with **semantic HTML5**, **CSS3**, and **vanilla JavaScript** — zero build step, works offline out of the box with built-in stereo synthesized tracks, and also lets you drag & drop your own local audio files.
