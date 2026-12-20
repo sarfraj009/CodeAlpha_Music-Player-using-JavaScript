@@ -86,7 +86,7 @@
 
         <div class="player-meta-bar">
           <span class="badge-pill" id="trackGenre">Lo-Fi Chill</span>
-          <span class="track-index" id="trackCounter">01 / 06</span>
+          <span class="track-index" id="trackCounter">01 / 11</span>
         </div>
 
         <!-- Artwork + Spinning Vinyl -->
@@ -104,6 +104,31 @@
               <span class="pulse-dot"></span>
               <span id="playbackBadgeText">Ready</span>
             </span>
+          </div>
+        </div>
+
+        <!-- Official YouTube Embed Stage (active in YouTube mode) -->
+        <div class="youtube-stage" id="youtubeStage" hidden>
+          <div class="youtube-frame-wrap">
+            <iframe
+              id="youtubeIframe"
+              title="YouTube video player"
+              src="about:blank"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+          </div>
+          <div class="youtube-meta-bar">
+            <span class="youtube-note">Official YouTube embed · Visualizer &amp; offline mode apply to Studio tracks.</span>
+            <div class="youtube-bar-actions">
+              <a id="youtubeOpenLink" class="youtube-action-link" href="https://www.youtube.com/results?search_query=best+bollywood" target="_blank" rel="noopener noreferrer">
+                Open on YouTube ↗
+              </a>
+              <button type="button" id="backToStudioBtn" class="youtube-back-btn">
+                Back to Studio
+              </button>
+            </div>
           </div>
         </div>
 
@@ -287,7 +312,7 @@
         <div class="playlist-header">
           <div>
             <h2 id="playlist-heading" class="playlist-title">Up Next</h2>
-            <p class="playlist-subtitle" id="playlistSummary">6 tracks · 3:56 total</p>
+            <p class="playlist-subtitle" id="playlistSummary">11 tracks · 7:16 total</p>
           </div>
 
           <div class="playlist-actions">
@@ -314,8 +339,25 @@
           <div class="filter-tabs" role="group" aria-label="Filter playlist">
             <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All</button>
             <button type="button" class="filter-tab" data-filter="favorites" aria-pressed="false">Favorites</button>
+            <button type="button" class="filter-tab" data-filter="youtube" aria-pressed="false">YouTube</button>
           </div>
         </div>
+
+        <!-- Add Custom YouTube Song Panel (visible in YouTube tab) -->
+        <form class="youtube-add-panel" id="youtubeAddPanel" hidden>
+          <div class="youtube-inputs">
+            <label for="youtubeUrlInput" class="visually-hidden">YouTube URL or Video ID</label>
+            <input type="text" id="youtubeUrlInput" placeholder="Paste YouTube URL or video ID…" autocomplete="off" required>
+            <label for="youtubeTitleInput" class="visually-hidden">Song title (optional)</label>
+            <input type="text" id="youtubeTitleInput" placeholder="Title (optional)" autocomplete="off">
+          </div>
+          <div class="youtube-panel-actions">
+            <button type="submit" id="addYoutubeBtn" class="add-yt-btn">+ Add Link</button>
+            <a class="browse-yt-link" href="https://www.youtube.com/results?search_query=best+bollywood" target="_blank" rel="noopener noreferrer">
+              Browse Bollywood ↗
+            </a>
+          </div>
+        </form>
 
         <!-- Dropzone overlay shown during file drag -->
         <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
@@ -336,13 +378,22 @@
 
         <div class="playlist-footer">
           <span class="tip-text">Drag &amp; drop local audio files here, or click <strong>Add Audio</strong></span>
+          <details class="free-sources-details">
+            <summary>Free royalty-free MP3 sources</summary>
+            <p class="free-sources-note">Download any free track and drop the <code>.mp3</code> above to play offline with the visualizer:</p>
+            <div class="free-sources-links">
+              <a href="https://pixabay.com/music/search/bollywood/" target="_blank" rel="noopener noreferrer">Pixabay Music ↗</a>
+              <a href="https://mixkit.co/free-stock-music/" target="_blank" rel="noopener noreferrer">Mixkit ↗</a>
+              <a href="https://freemusicarchive.org/search?quicksearch=indian" target="_blank" rel="noopener noreferrer">Free Music Archive ↗</a>
+            </div>
+          </details>
         </div>
       </aside>
     </main>
 
     <!-- Footer Note -->
     <footer class="app-footer">
-      <p>Built with semantic HTML5, CSS3 &amp; Vanilla JavaScript · Offline Web-Synthesized Audio Tracks</p>
+      <p>Built with semantic HTML5, CSS3 &amp; Vanilla JavaScript · Offline Web-Synthesized Tracks, Local Audio &amp; Official YouTube Embeds</p>
     </footer>
   </div>
 

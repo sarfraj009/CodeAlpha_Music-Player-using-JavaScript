@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#19102e"/>
+      <stop offset="55%" stop-color="#3b2060"/>
+      <stop offset="100%" stop-color="#0d0919"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="34%" r="42%">
+      <stop offset="0%" stop-color="#f3e8ff" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#c084fc" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="210" r="230" fill="url(#halo)"/>
+  <!-- Crescent moon -->
+  <circle cx="300" cy="195" r="64" fill="#f3e8ff" opacity="0.9"/>
+  <circle cx="326" cy="182" r="58" fill="#2c174a"/>
+  <!-- Ghat steps & floating diyas reflection -->
+  <path d="M0 390 H140 V350 H185 V315 H215 V350 H245 V390 H355 V340 H390 V298 L410 270 L430 298 V340 H465 V390 H600 V435 H0 Z" fill="#160c29"/>
+  <rect y="435" width="600" height="165" fill="#120922"/>
+  <g fill="#f5d0fe">
+    <ellipse cx="155" cy="470" rx="14" ry="4" opacity="0.65"/>
+    <ellipse cx="155" cy="466" rx="4" ry="7" fill="#fde68a"/>
+    <ellipse cx="290" cy="505" rx="16" ry="4.5" opacity="0.72"/>
+    <ellipse cx="290" cy="500" rx="4.5" ry="8" fill="#fde68a"/>
+    <ellipse cx="430" cy="482" rx="12" ry="3.8" opacity="0.6"/>
+    <ellipse cx="430" cy="478" rx="3.8" ry="6.5" fill="#fde68a"/>
+  </g>
+  <!-- Water shimmer lines -->
+  <g stroke="#d8b4fe" stroke-width="1.4" opacity="0.25" stroke-linecap="round">
+    <line x1="90" y1="538" x2="220" y2="538"/>
+    <line x1="330" y1="548" x2="495" y2="548"/>
+    <line x1="185" y1="566" x2="380" y2="566"/>
+  </g>
+  <!-- Stars -->
+  <g fill="#f5f3ff" opacity="0.75">
+    <circle cx="95" cy="95" r="2"/>
+    <circle cx="195" cy="70" r="1.5"/>
+    <circle cx="465" cy="88" r="2.2"/>
+    <circle cx="515" cy="180" r="1.5"/>
+    <circle cx="120" cy="240" r="1.6"/>
+  </g>
+</svg>

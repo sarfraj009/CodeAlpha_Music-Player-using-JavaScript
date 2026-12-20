@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#2b110d"/>
+      <stop offset="52%" stop-color="#6b2517"/>
+      <stop offset="100%" stop-color="#14090c"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="46%" r="42%">
+      <stop offset="0%" stop-color="#fed7aa" stop-opacity="0.98"/>
+      <stop offset="38%" stop-color="#f97316" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="275" r="245" fill="url(#sun)"/>
+  <!-- Concentric raga mandala rings -->
+  <g fill="none" stroke="#fdba74" opacity="0.28">
+    <circle cx="300" cy="275" r="175" stroke-width="1.5" stroke-dasharray="6 8"/>
+    <circle cx="300" cy="275" r="138" stroke-width="1.2"/>
+    <circle cx="300" cy="275" r="98" stroke-width="1.8" stroke-dasharray="3 6"/>
+  </g>
+  <circle cx="300" cy="275" r="76" fill="#fed7aa" opacity="0.92"/>
+  <!-- Archway silhouette -->
+  <path d="M0 430 L110 430 L145 360 Q180 320 215 360 L250 430 L350 430 L385 360 Q420 320 455 360 L490 430 L600 430 L600 600 L0 600 Z" fill="#190a0d" opacity="0.9"/>
+  <path d="M0 470 Q150 435 300 470 T600 470 L600 600 L0 600 Z" fill="#120709"/>
+  <!-- Warm sound ripples -->
+  <path d="M120 515 Q300 485 480 515" fill="none" stroke="#fb923c" stroke-width="2" opacity="0.4"/>
+  <path d="M165 545 Q300 522 435 545" fill="none" stroke="#fed7aa" stroke-width="1.4" opacity="0.28"/>
+  <!-- Distant glowing stars -->
+  <g fill="#ffedd5" opacity="0.72">
+    <circle cx="90" cy="95" r="2"/>
+    <circle cx="170" cy="145" r="1.5"/>
+    <circle cx="445" cy="100" r="2.2"/>
+    <circle cx="515" cy="165" r="1.6"/>
+    <circle cx="115" cy="230" r="1.4"/>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2d180a"/>
+      <stop offset="50%" stop-color="#7c3d12"/>
+      <stop offset="100%" stop-color="#190e07"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="48%" r="40%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.98"/>
+      <stop offset="45%" stop-color="#eab308" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ca8a04" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="295" r="245" fill="url(#sun)"/>
+  <circle cx="300" cy="295" r="106" fill="#fde047" opacity="0.92"/>
+  <!-- Warm striped horizon lines across sun -->
+  <g fill="#7c3d12" opacity="0.22">
+    <rect x="190" y="318" width="220" height="7" rx="3"/>
+    <rect x="195" y="340" width="210" height="10" rx="4"/>
+    <rect x="205" y="365" width="190" height="13" rx="5"/>
+  </g>
+  <!-- Desert domes & Aravalli ridge -->
+  <path d="M0 415 Q120 355 240 405 Q380 340 500 395 Q555 375 600 390 L600 600 L0 600 Z" fill="#2c1608"/>
+  <path d="M180 440 V385 Q210 345 240 385 V440 M250 440 V360 Q300 302 350 360 V440 M360 440 V385 Q390 345 420 385 V440" fill="#180b04"/>
+  <rect y="438" width="600" height="162" fill="#160a03"/>
+  <!-- Delicate golden waves -->
+  <path d="M0 485 Q150 462 300 485 T600 485" fill="none" stroke="#facc15" stroke-width="1.6" opacity="0.32"/>
+  <path d="M0 520 Q150 498 300 520 T600 520" fill="none" stroke="#fef08a" stroke-width="1.1" opacity="0.22"/>
+</svg>

@@ -21,6 +21,7 @@
     volume: "pulsedeck-volume",
     autoplay: "pulsedeck-autoplay",
     favorites: "pulsedeck-favorites",
+    youtube: "pulsedeck-youtube",
   };
 
   const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5, 2];
@@ -148,6 +149,166 @@
         [38, 45, 50, 54, 57], // D
       ],
       melody: [76, null, 74, 71, 67, null, 71, 74, 76, null, 79, 78, 74, null, 71, 69],
+    },
+    {
+      id: "raag-horizon",
+      title: "Raag Horizon",
+      artist: "Rohan Kulkarni",
+      genre: "Indo-Ambient",
+      duration: 42,
+      bpm: 82,
+      cover: "assets/cover-raag-horizon.svg",
+      accent: "#f97316",
+      accentRgb: "249, 115, 22",
+      accentInk: "#180a02",
+      style: "indo",
+      chords: [
+        [50, 57, 62, 66, 69], // D major / Bhupali-Yaman color
+        [45, 52, 57, 61, 64], // A
+        [47, 54, 59, 62, 66], // Bm
+        [50, 57, 62, 66, 71], // D6
+      ],
+      melody: [74, 76, 78, null, 81, 78, 76, 74, 78, null, 81, 83, 81, 78, 76, 74],
+    },
+    {
+      id: "chai-and-vinyl",
+      title: "Chai & Vinyl",
+      artist: "Kavya Nair",
+      genre: "Desi Lo-Fi",
+      duration: 40,
+      bpm: 74,
+      cover: "assets/cover-chai-vinyl.svg",
+      accent: "#f43f5e",
+      accentRgb: "244, 63, 94",
+      accentInk: "#18050b",
+      style: "lofi",
+      chords: [
+        [45, 52, 57, 60, 64, 67], // Am9
+        [41, 48, 53, 57, 60, 64], // Fmaj7
+        [43, 50, 55, 59, 62, 67], // G6
+        [40, 47, 52, 55, 59, 62], // Em7
+      ],
+      melody: [72, null, 76, 74, 72, null, 69, 72, 74, null, 76, 74, 71, null, 69, 67],
+    },
+    {
+      id: "banaras-dusk",
+      title: "Banaras Dusk",
+      artist: "Siddharth Bose",
+      genre: "Classical Chill",
+      duration: 44,
+      bpm: 70,
+      cover: "assets/cover-banaras-dusk.svg",
+      accent: "#c084fc",
+      accentRgb: "192, 132, 252",
+      accentInk: "#12061e",
+      style: "indo",
+      chords: [
+        [48, 55, 60, 64, 67], // C
+        [45, 52, 57, 60, 64], // Am
+        [41, 48, 53, 57, 60], // F
+        [43, 50, 55, 59, 62], // G
+      ],
+      melody: [76, 74, 72, null, 74, 76, 79, null, 81, 79, 76, null, 74, 72, 67, null],
+    },
+    {
+      id: "jaipur-sunset",
+      title: "Jaipur Sunset",
+      artist: "Isha Rathore",
+      genre: "Acoustic Folk",
+      duration: 38,
+      bpm: 92,
+      cover: "assets/cover-jaipur-sunset.svg",
+      accent: "#eab308",
+      accentRgb: "234, 179, 8",
+      accentInk: "#171202",
+      style: "tropical",
+      chords: [
+        [45, 52, 57, 61, 64], // A
+        [42, 49, 54, 57, 61], // F#m
+        [38, 45, 50, 54, 57], // D
+        [40, 47, 52, 56, 59], // E
+      ],
+      melody: [73, 76, 78, 81, 78, null, 76, 73, 74, 76, 78, 74, 73, null, 71, 69],
+    },
+    {
+      id: "midnight-mumbai",
+      title: "Midnight Mumbai",
+      artist: "Vikram Desai",
+      genre: "Electro Synth",
+      duration: 36,
+      bpm: 116,
+      cover: "assets/cover-midnight-mumbai.svg",
+      accent: "#06b6d4",
+      accentRgb: "6, 182, 212",
+      accentInk: "#021418",
+      style: "synthwave",
+      chords: [
+        [40, 47, 52, 55, 59], // Em
+        [48, 55, 60, 64, 67], // C
+        [50, 57, 62, 66, 69], // D
+        [47, 54, 59, 62, 66], // Bm
+      ],
+      melody: [76, 79, 83, 79, 78, 76, 74, null, 76, 79, 81, 79, 78, 74, 71, null],
+    },
+  ];
+
+  // Verified official Bollywood YouTube embeds (streamed via youtube-nocookie.com)
+  const BUILTIN_YOUTUBE_TRACKS = [
+    {
+      id: "yt-kesariya",
+      videoId: "BddP6PYo2gs",
+      title: "Kesariya",
+      artist: "Arijit Singh · Brahmāstra",
+      label: "Sony Music India",
+      isCustom: false,
+    },
+    {
+      id: "yt-tum-hi-ho",
+      videoId: "IJq0yyWug1k",
+      title: "Tum Hi Ho",
+      artist: "Arijit Singh · Aashiqui 2",
+      label: "T-Series",
+      isCustom: false,
+    },
+    {
+      id: "yt-apna-bana-le",
+      videoId: "ElZfdgxSmz0",
+      title: "Apna Bana Le",
+      artist: "Arijit Singh · Bhediya",
+      label: "Zee Music Company",
+      isCustom: false,
+    },
+    {
+      id: "yt-chaleya",
+      videoId: "VAdGW7QDJiU",
+      title: "Chaleya",
+      artist: "Arijit Singh, Shilpa Rao · Jawan",
+      label: "T-Series",
+      isCustom: false,
+    },
+    {
+      id: "yt-raataan-lambiyan",
+      videoId: "gvyUuxdRdR4",
+      title: "Raataan Lambiyan",
+      artist: "Jubin Nautiyal, Asees Kaur · Shershaah",
+      label: "Sony Music India",
+      isCustom: false,
+    },
+    {
+      id: "yt-ghungroo",
+      videoId: "q76bMs-Kehg",
+      title: "Ghungroo",
+      artist: "Arijit Singh, Shilpa Rao · War",
+      label: "YRF",
+      isCustom: false,
+    },
+    {
+      id: "yt-channa-mereya",
+      videoId: "284Ov7ysmfA",
+      title: "Channa Mereya",
+      artist: "Arijit Singh · Ae Dil Hai Mushkil",
+      label: "Sony Music India",
+      isCustom: false,
     },
   ];
 
@@ -347,7 +508,7 @@
       }
     };
 
-    // Soft ambient rain bed for Monsoon Rooftop or gentle vinyl hiss for Lo-Fi
+    // Soft ambient rain bed for Monsoon Rooftop, vinyl hiss for Lo-Fi, or subtle tanpura shimmer for Indo-Ambient
     if (track.style === "ambient" || track.style === "lofi") {
       let rainLp = 0;
       const bedAmp = track.style === "ambient" ? 0.036 : 0.012;
@@ -356,6 +517,18 @@
         rainLp += (track.style === "ambient" ? 0.14 : 0.08) * (n - rainLp);
         left[i] += rainLp * bedAmp;
         right[i] += (rainLp * 0.85 + n * 0.05) * bedAmp;
+      }
+    } else if (track.style === "indo") {
+      const rootHz = midiToHz(track.chords[0][0]);
+      const fifthHz = midiToHz(track.chords[0][0] + 7);
+      const octHz = midiToHz(track.chords[0][0] + 12);
+      for (let b = 0; b < totalBars; b++) {
+        const bs = b * barSec;
+        addTone(bs, barSec * 1.08, rootHz, 0.045, -0.25, "pad", 0.55, 0.9);
+        addTone(bs + beatSec * 0.5, barSec * 0.95, fifthHz, 0.032, 0.25, "pad", 0.55, 0.85);
+        if (b % 2 === 0) {
+          addTone(bs, barSec * 0.85, octHz, 0.025, 0, "bell", 0.04, 1.2);
+        }
       }
     }
 
@@ -412,6 +585,11 @@
           addTone(mTime, stepSec * 1.4, midiToHz(note), 0.09, pan, "synth", 0.008, 0.2);
         } else if (track.style === "ambient") {
           addTone(mTime, beatSec * 1.8, midiToHz(note), 0.09, pan, "pluck", 0.01, 0.45);
+        } else if (track.style === "indo") {
+          addTone(mTime, beatSec * 1.5, midiToHz(note), 0.1, pan, "pluck", 0.008, 0.42);
+          if (s % 4 === 0) {
+            addTone(mTime + 0.04, beatSec * 1.6, midiToHz(note + 12), 0.045, -pan, "bell", 0.02, 0.5);
+          }
         } else {
           addTone(mTime, beatSec * 1.4, midiToHz(note), 0.095, pan, "epiano", 0.014, 0.45);
         }
@@ -448,6 +626,16 @@
           if (b === 1 || b === 3) {
             addHat(barStart + b * beatSec + beatSec * 0.66, 0.024, 0.3);
           }
+        }
+      } else if (track.style === "indo") {
+        // Gentle tabla-inspired pulse (dha / tin feel)
+        addKick(barStart, 0.16);
+        addKick(barStart + beatSec * 1.5, 0.1);
+        addKick(barStart + beatSec * 2.5, 0.13);
+        addSnare(barStart + beatSec, 0.06);
+        addSnare(barStart + beatSec * 3, 0.055);
+        for (let h = 0; h < 8; h++) {
+          if (h % 2 === 1) addHat(barStart + h * stepSec, 0.022, (h % 4 === 1 ? -0.3 : 0.3));
         }
       }
     }
@@ -512,10 +700,16 @@
     })(),
     previousVolume: 80,
     speedIndex: 1, // 1x
-    filter: "all", // "all" | "favorites"
+    filter: "all", // "all" | "favorites" | "youtube"
     searchQuery: "",
     favorites: new Set(loadSavedJSON(STORAGE_KEYS.favorites, ["midnight-velvet"])),
     shuffleHistory: [],
+    mode: "studio", // "studio" | "youtube"
+    currentYoutubeId: null,
+    youtubeTracks: [
+      ...BUILTIN_YOUTUBE_TRACKS,
+      ...loadSavedJSON(STORAGE_KEYS.youtube, []),
+    ],
   };
 
   // ------------------------------------------------------------------------
@@ -556,6 +750,7 @@
     autoplayToggle: document.getElementById("autoplayToggle"),
 
     playlistCard: document.querySelector(".playlist-card"),
+    playerCard: document.querySelector(".player-card"),
     playlistSummary: document.getElementById("playlistSummary"),
     playlistList: document.getElementById("playlistList"),
     emptyState: document.getElementById("emptyState"),
@@ -563,6 +758,14 @@
     filterTabs: Array.from(document.querySelectorAll(".filter-tab")),
     addSongsBtn: document.getElementById("addSongsBtn"),
     fileInput: document.getElementById("fileInput"),
+
+    youtubeStage: document.getElementById("youtubeStage"),
+    youtubeIframe: document.getElementById("youtubeIframe"),
+    youtubeOpenLink: document.getElementById("youtubeOpenLink"),
+    backToStudioBtn: document.getElementById("backToStudioBtn"),
+    youtubeAddPanel: document.getElementById("youtubeAddPanel"),
+    youtubeUrlInput: document.getElementById("youtubeUrlInput"),
+    youtubeTitleInput: document.getElementById("youtubeTitleInput"),
 
     liveRegion: document.getElementById("liveRegion"),
     toast: document.getElementById("toast"),
@@ -762,6 +965,7 @@
 
   function loadTrack(index, shouldPlay = false) {
     if (state.tracks.length === 0) return;
+    exitYoutubeMode();
     state.currentIndex = ((index % state.tracks.length) + state.tracks.length) % state.tracks.length;
     const track = state.tracks[state.currentIndex];
 
@@ -979,9 +1183,133 @@
   }
 
   // ------------------------------------------------------------------------
+  // Official YouTube Embed Mode
+  // ------------------------------------------------------------------------
+  function extractYouTubeId(raw) {
+    const input = (raw || "").trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(input)) return input;
+    try {
+      const url = new URL(input.startsWith("http") ? input : `https://${input}`);
+      if (url.hostname.includes("youtu.be")) {
+        const seg = url.pathname.replace(/^\//, "").split("/")[0];
+        if (/^[a-zA-Z0-9_-]{11}$/.test(seg)) return seg;
+      }
+      const v = url.searchParams.get("v");
+      if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+      const m = url.pathname.match(/\/(?:embed|shorts|v)\/([a-zA-Z0-9_-]{11})/);
+      if (m) return m[1];
+    } catch {
+      return null;
+    }
+    return null;
+  }
+
+  function saveCustomYoutubeTracks() {
+    const custom = state.youtubeTracks.filter((t) => t.isCustom);
+    try {
+      localStorage.setItem(STORAGE_KEYS.youtube, JSON.stringify(custom));
+    } catch {}
+  }
+
+  function playYoutubeTrack(ytTrack) {
+    pauseAudio();
+    state.mode = "youtube";
+    state.currentYoutubeId = ytTrack.id;
+    els.playerCard.classList.add("is-youtube-mode");
+    els.youtubeStage.hidden = false;
+
+    const ytIdx = state.youtubeTracks.findIndex((t) => t.id === ytTrack.id);
+    els.trackGenre.textContent = `YouTube · ${ytTrack.label || "Official"}`;
+    els.trackCounter.textContent = `${String(ytIdx + 1).padStart(2, "0")} / ${String(
+      state.youtubeTracks.length
+    ).padStart(2, "0")}`;
+    els.trackTitle.textContent = ytTrack.title;
+    els.trackArtist.textContent = ytTrack.artist || "Official YouTube Stream";
+    els.youtubeOpenLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(ytTrack.videoId)}`;
+    els.youtubeIframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
+      ytTrack.videoId
+    )}?autoplay=1&rel=0`;
+
+    document.documentElement.style.setProperty("--accent", "#ef4444");
+    document.documentElement.style.setProperty("--accent-rgb", "239, 68, 68");
+    document.documentElement.style.setProperty("--accent-ink", "#ffffff");
+    document.title = `▶ ${ytTrack.title} — PulseDeck YouTube`;
+
+    renderPlaylist();
+    announce(`Playing YouTube track ${ytTrack.title}`);
+  }
+
+  function exitYoutubeMode() {
+    if (state.mode !== "youtube") return;
+    state.mode = "studio";
+    state.currentYoutubeId = null;
+    els.youtubeIframe.src = "about:blank";
+    els.youtubeStage.hidden = true;
+    els.playerCard.classList.remove("is-youtube-mode");
+
+    const track = state.tracks[state.currentIndex];
+    if (track) {
+      els.trackGenre.textContent = track.genre;
+      els.trackCounter.textContent = `${String(state.currentIndex + 1).padStart(2, "0")} / ${String(
+        state.tracks.length
+      ).padStart(2, "0")}`;
+      els.trackTitle.textContent = track.title;
+      els.trackArtist.textContent = track.artist;
+      applyTrackAccent(track);
+      updateFavoriteButton();
+      document.title = "PulseDeck — Music Player";
+    }
+    renderPlaylist();
+  }
+
+  function removeYoutubeTrack(id) {
+    const idx = state.youtubeTracks.findIndex((t) => t.id === id);
+    if (idx === -1 || !state.youtubeTracks[idx].isCustom) return;
+    const removed = state.youtubeTracks[idx];
+    state.youtubeTracks.splice(idx, 1);
+    saveCustomYoutubeTracks();
+    if (state.currentYoutubeId === id) {
+      exitYoutubeMode();
+    }
+    renderPlaylist();
+    showToast(`Removed "${removed.title}"`);
+  }
+
+  function handleAddYoutube(e) {
+    e.preventDefault();
+    const videoId = extractYouTubeId(els.youtubeUrlInput.value);
+    if (!videoId) {
+      showToast("Enter a valid YouTube URL or 11-character video ID");
+      return;
+    }
+    const title = els.youtubeTitleInput.value.trim() || `YouTube Track (${videoId})`;
+    const item = {
+      id: `yt-custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      videoId,
+      title,
+      artist: "Added YouTube Link",
+      label: "Custom",
+      isCustom: true,
+    };
+    state.youtubeTracks.push(item);
+    saveCustomYoutubeTracks();
+    els.youtubeUrlInput.value = "";
+    els.youtubeTitleInput.value = "";
+    renderPlaylist();
+    showToast(`Added "${title}" to YouTube tab`);
+    playYoutubeTrack(item);
+  }
+
+  // ------------------------------------------------------------------------
   // Playlist Rendering, Search, Filter & Local File Import
   // ------------------------------------------------------------------------
   function updatePlaylistSummary() {
+    if (state.filter === "youtube") {
+      els.playlistSummary.textContent = `${state.youtubeTracks.length} official YouTube ${
+        state.youtubeTracks.length === 1 ? "track" : "tracks"
+      }`;
+      return;
+    }
     const totalSec = state.tracks.reduce((sum, t) => sum + (Number.isFinite(t.duration) ? t.duration : 0), 0);
     els.playlistSummary.textContent = `${state.tracks.length} ${
       state.tracks.length === 1 ? "track" : "tracks"
@@ -1005,8 +1333,86 @@
       });
   }
 
+  function renderYoutubePlaylist() {
+    const q = state.searchQuery.trim().toLowerCase();
+    const items = state.youtubeTracks.filter((t) => {
+      if (!q) return true;
+      return (
+        t.title.toLowerCase().includes(q) ||
+        (t.artist || "").toLowerCase().includes(q) ||
+        (t.label || "").toLowerCase().includes(q)
+      );
+    });
+
+    els.playlistList.innerHTML = "";
+    els.emptyState.hidden = items.length > 0;
+
+    const frag = document.createDocumentFragment();
+    items.forEach((yt) => {
+      const li = document.createElement("li");
+      li.className = `playlist-item${
+        state.mode === "youtube" && state.currentYoutubeId === yt.id ? " is-active" : ""
+      }`;
+
+      const selectBtn = document.createElement("button");
+      selectBtn.type = "button";
+      selectBtn.className = "track-select-area";
+      selectBtn.setAttribute("aria-label", `Play ${yt.title} on YouTube`);
+
+      const thumb = document.createElement("span");
+      thumb.className = "item-thumb yt-thumb";
+      thumb.innerHTML =
+        '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.51 2.51 0 0 0-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42A2.51 2.51 0 0 0 2.42 7.19 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.51 2.51 0 0 0 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42a2.51 2.51 0 0 0 1.77-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81ZM10 15V9l5.2 3L10 15Z"/></svg>';
+
+      const meta = document.createElement("span");
+      meta.className = "item-meta";
+      const title = document.createElement("span");
+      title.className = "item-title";
+      title.textContent = yt.title;
+      const artist = document.createElement("span");
+      artist.className = "item-artist";
+      artist.textContent = `${yt.artist} · ${yt.label}`;
+      meta.append(title, artist);
+
+      selectBtn.append(thumb, meta);
+      selectBtn.addEventListener("click", () => playYoutubeTrack(yt));
+
+      const right = document.createElement("div");
+      right.className = "item-right";
+      const badge = document.createElement("span");
+      badge.className = "item-duration";
+      badge.textContent = "YT";
+      right.appendChild(badge);
+
+      if (yt.isCustom) {
+        const rmBtn = document.createElement("button");
+        rmBtn.type = "button";
+        rmBtn.className = "item-remove-btn";
+        rmBtn.setAttribute("aria-label", `Remove ${yt.title}`);
+        rmBtn.title = "Remove YouTube link";
+        rmBtn.innerHTML =
+          '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+        rmBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          removeYoutubeTrack(yt.id);
+        });
+        right.appendChild(rmBtn);
+      }
+
+      li.append(selectBtn, right);
+      frag.appendChild(li);
+    });
+
+    els.playlistList.appendChild(frag);
+  }
+
   function renderPlaylist() {
     updatePlaylistSummary();
+    els.youtubeAddPanel.hidden = state.filter !== "youtube";
+    if (state.filter === "youtube") {
+      renderYoutubePlaylist();
+      return;
+    }
     const items = getVisibleTracks();
     els.playlistList.innerHTML = "";
     els.emptyState.hidden = items.length > 0;
@@ -1331,6 +1737,10 @@
       });
     });
 
+    // YouTube Mode Controls
+    els.backToStudioBtn.addEventListener("click", exitYoutubeMode);
+    els.youtubeAddPanel.addEventListener("submit", handleAddYoutube);
+
     // Local Audio Import
     els.addSongsBtn.addEventListener("click", () => els.fileInput.click());
     els.fileInput.addEventListener("change", (e) => {
@@ -1376,7 +1786,7 @@
     document.addEventListener("keydown", (e) => {
       const tag = document.activeElement?.tagName;
       const isFormField = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
-      if (isFormField || els.shortcutsDialog.open) return;
+      if (isFormField || els.shortcutsDialog.open || state.mode === "youtube") return;
 
       if (e.key === " ") {
         e.preventDefault();

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#261019"/>
+      <stop offset="55%" stop-color="#4c192d"/>
+      <stop offset="100%" stop-color="#14090e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#fda4af" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="315" r="260" fill="url(#glow)"/>
+  <!-- Cozy steaming cup silhouette -->
+  <path d="M210 315 H375 L358 430 Q355 450 335 450 H250 Q230 450 227 430 Z" fill="#1b0a12" stroke="#fda4af" stroke-width="2.5" stroke-opacity="0.65"/>
+  <path d="M372 340 H396 Q424 340 424 370 Q424 402 392 402 H363" fill="none" stroke="#fda4af" stroke-width="6" stroke-linecap="round" stroke-opacity="0.6"/>
+  <ellipse cx="292" cy="462" rx="125" ry="18" fill="#14070d" stroke="#fb7185" stroke-width="2" stroke-opacity="0.45"/>
+  <!-- Steam wisps -->
+  <g fill="none" stroke="#fecdd3" stroke-linecap="round" stroke-width="3" opacity="0.55">
+    <path d="M258 292 Q242 252 264 218 Q282 190 260 156"/>
+    <path d="M298 286 Q316 244 294 206 Q278 178 302 142" opacity="0.8"/>
+    <path d="M336 292 Q322 256 340 225 Q354 200 336 172" opacity="0.6"/>
+  </g>
+  <!-- Rain window speckles -->
+  <g fill="#ffe4e6" opacity="0.32">
+    <circle cx="88" cy="120" r="3"/>
+    <circle cx="132" cy="215" r="2"/>
+    <circle cx="96" cy="340" r="2.5"/>
+    <circle cx="510" cy="145" r="3"/>
+    <circle cx="478" cy="240" r="2"/>
+    <circle cx="520" cy="365" r="2.5"/>
+  </g>
+</svg>

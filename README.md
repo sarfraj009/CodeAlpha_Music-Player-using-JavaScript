@@ -14,10 +14,11 @@ A modern, responsive **JavaScript Music Player** built with **semantic HTML5**, 
 - **Song Metadata:** Displays song title, artist, genre, track index, custom SVG album artwork with spinning vinyl disc animation, current timestamp, and total duration.
 - **Interactive Progress Bar & Volume Control:** Smooth scrubbing/seeking slider with live timestamps, mute/unmute toggle with dynamic volume icon, and `localStorage`-persisted volume.
 - **Bonus — Playlist & Autoplay:**
-  - Interactive queue with live equalizer indicator, search filter (title / artist / genre), and **All / Favorites** tabs.
+  - Interactive queue with live equalizer indicator, search filter (title / artist / genre), and **All / Favorites / YouTube** tabs.
   - **Autoplay switch** (ON by default) that automatically advances to the next track when a song finishes.
   - **Shuffle**, **Repeat** (`Off` / `All` / `One`), and **Playback Speed** (`0.75×` – `2×`).
-  - **Add Local Audio:** Click **Add Audio** or drag & drop `.mp3`, `.wav`, `.ogg`, `.m4a` files straight into the playlist.
+  - **Add Local Audio & Royalty-Free Sources:** Click **Add Audio** or drag & drop `.mp3`, `.wav`, `.ogg`, `.m4a` files straight into the playlist, with quick links to free royalty-free MP3 libraries (Pixabay Music, Mixkit, Free Music Archive).
+  - **Official YouTube Tab:** Curated official Bollywood YouTube embeds (streamed via `youtube-nocookie.com`) plus a form to paste and save any YouTube URL or video ID.
 - **Live Audio Visualizer:** Real-time frequency bars driven by the Web Audio `AnalyserNode`.
 - **Dark / Light Theme:** Persisted theme toggle with dynamic per-track ambient accent glow.
 - **Accessibility & Shortcuts:** Keyboard shortcuts modal (`?` button), `role="toolbar"` roving keyboard focus, ARIA labels, live region announcements, Media Session API support, and `prefers-reduced-motion` respect.
@@ -37,13 +38,18 @@ A modern, responsive **JavaScript Music Player** built with **semantic HTML5**, 
 
 ## Built-in Offline Tracks
 
-All 6 built-in tracks are synthesized client-side into stereo PCM WAV blobs loaded into `<audio>`, so there are zero external MP3 dependencies or broken links:
+All 11 built-in tracks are synthesized client-side into stereo PCM WAV blobs loaded into `<audio>`, so there are zero external MP3 dependencies or broken links:
 1. **Midnight Velvet** — Nayan Rao (Lo-Fi Chill)
 2. **Monsoon Rooftop** — Aarav & Tara (Ambient Acoustic)
 3. **Neon Highway** — Kabir Sen (Synthwave)
 4. **Golden Hour Drift** — Meera Joshi (Sunset Jazz)
 5. **Coastal Breeze** — Dev Malhotra (Tropical Chill)
 6. **Starlit Piano** — Ananya Verma (Neoclassical)
+7. **Raag Horizon** — Rohan Kulkarni (Indo-Ambient)
+8. **Chai & Vinyl** — Kavya Nair (Desi Lo-Fi)
+9. **Banaras Dusk** — Siddharth Bose (Classical Chill)
+10. **Jaipur Sunset** — Isha Rathore (Acoustic Folk)
+11. **Midnight Mumbai** — Vikram Desai (Electro Synth)
 
 ## Run Locally
 
